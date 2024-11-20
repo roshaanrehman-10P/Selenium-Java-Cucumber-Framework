@@ -1,6 +1,7 @@
 package utility;
 
 import config.ConfigReader;
+import io.github.bonigarcia.wdm.WebDriverManager; // Import WebDriverManager
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
@@ -8,8 +9,6 @@ import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.WebDriver;
-
-import java.time.Duration;
 
 import java.time.Duration;
 
@@ -42,6 +41,9 @@ public class BrowserManager {
     private static WebDriver createDriver(String browser, boolean headless) {
         switch (browser.toLowerCase()) {
             case "chrome":
+                // Use WebDriverManager to set up ChromeDriver
+                WebDriverManager.chromedriver().setup();
+
                 ChromeOptions chromeOptions = new ChromeOptions();
                 if (headless) {
                     chromeOptions.addArguments("--headless");
@@ -50,6 +52,9 @@ public class BrowserManager {
                 return new ChromeDriver(chromeOptions);
 
             case "firefox":
+                // Use WebDriverManager to set up GeckoDriver (Firefox)
+                WebDriverManager.firefoxdriver().setup();
+
                 FirefoxOptions firefoxOptions = new FirefoxOptions();
                 if (headless) {
                     firefoxOptions.addArguments("--headless");
@@ -58,6 +63,9 @@ public class BrowserManager {
                 return new FirefoxDriver(firefoxOptions);
 
             case "edge":
+                // Use WebDriverManager to set up EdgeDriver
+                WebDriverManager.edgedriver().setup();
+
                 EdgeOptions edgeOptions = new EdgeOptions();
                 if (headless) {
                     edgeOptions.addArguments("--headless");
