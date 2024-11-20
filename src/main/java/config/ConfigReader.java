@@ -3,13 +3,16 @@ package config;
 import java.io.IOException;
 import java.util.Properties;
 import java.io.InputStream;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class ConfigReader {
+    private static final Logger logger = LoggerFactory.getLogger(ConfigReader.class);  // Create logger instance
     private Properties properties;
 
     public ConfigReader() {
         properties = new Properties();
-        try (InputStream input = getClass().getClassLoader().getResourceAsStream("config.properties")){
+        try (InputStream input = getClass().getClassLoader().getResourceAsStream("config.properties")) {
             if (input == null) {
                 System.out.println("Sorry, unable to find config.properties");
                 return;
@@ -31,6 +34,9 @@ public class ConfigReader {
     public boolean getHeadless() {
         String headlessEnv = System.getenv("HEADLESS");
         String headlessProp = properties.getProperty("headless");
+
+        // Log the value of headlessProp
+        logger.info("Value of headlessProp from properties file: {}", headlessProp);
 
         // Check for the environment variable first
         if (headlessEnv != null) {

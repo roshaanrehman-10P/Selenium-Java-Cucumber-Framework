@@ -107,6 +107,28 @@
             <artifactId>allure-cucumber7-jvm</artifactId>
             <version>2.29.0</version>
         </dependency>
+
+        <!-- SLF4J API -->
+            <dependency>
+                <groupId>org.slf4j</groupId>
+                <artifactId>slf4j-api</artifactId>
+                <version>1.7.32</version>
+            </dependency>
+
+            <!-- Logback implementation of SLF4J -->
+            <dependency>
+                <groupId>ch.qos.logback</groupId>
+                <artifactId>logback-classic</artifactId>
+                <version>1.2.6</version>
+            </dependency>
+
+            <!-- Optional: SLF4J binding for Maven to handle logs during the build process -->
+            <dependency>
+                <groupId>org.slf4j</groupId>
+                <artifactId>slf4j-simple</artifactId>
+                <version>1.7.32</version>
+            </dependency>
+
     </dependencies>
 
     <build>
