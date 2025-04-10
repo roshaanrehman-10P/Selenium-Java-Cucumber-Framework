@@ -23,29 +23,6 @@ It is designed for ease of scalability, maintainability, and readability, making
 - **Behavior Driven Development (BDD)**: Enhances collaboration between QA, Devs, and non-technical stakeholders using Gherkin syntax.
 - **Page Object Model (POM)**: Promotes separation of page structure and test logic, enhancing reusability and reducing duplication.
 
-### 📂 Folder Structure
-\`\`\`
-Selenium-Java-Cucumber/
-│
-├── src/
-│   ├── main/
-│   │   └── java/
-│   │       └── pageObjects/         # Page Object classes
-│   │       └── utils/               # Utility/helper classes
-│   └── test/
-│       ├── java/
-│       │   └── stepDefinitions/     # Step definition classes
-│       │   └── runners/             # Test runner classes
-│       └── resources/
-│           └── features/            # Gherkin .feature files
-│
-├── pom.xml                         # Maven dependencies and config
-├── testng.xml (optional)          # TestNG runner file (if used)
-└── README.md                       # Documentation
-\`\`\`
-
----
-
 ## 🧪 How to Run Test Cases
 
 Make sure all dependencies are installed and your environment is set up properly.
@@ -86,30 +63,8 @@ Follow these steps to generate and view the Allure report:
 
 ---
 
-## 🧩 Features
+## 👤 Author
 
-- Supports cross-browser execution
-- Easily scalable with new test cases and pages
-- Rich reporting with screenshots on failure
-- Modular and clean code with reusable components
-- Easily integrable with CI/CD pipelines (Jenkins, GitHub Actions, etc.)
+**Roshaan Rehman**
 
----
-
-## ✅ Future Enhancements (Optional)
-- Add Jenkins pipeline configuration
-- Integrate with BrowserStack/Sauce Labs for cloud testing
-- Extend support for API testing with RestAssured
-- Add video recording of test sessions
-
----
-
-## 🤝 Contributing
-
-Want to contribute? Feel free to fork the repo, create a branch, and raise a pull request. For major changes, please open an issue first to discuss what you'd like to change.
-
----
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
+If you like it, feel free to star or fork the repo. Happy testing! 🚀
