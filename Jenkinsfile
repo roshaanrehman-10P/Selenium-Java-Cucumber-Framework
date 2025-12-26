@@ -119,6 +119,11 @@ pipeline {
         subject: "[${result}] ${jobName} #${buildNumber} - Daily Automation",
         body: html,
         mimeType: 'text/html',
+        attachLog: true
+      )
+    }
+  }
+}
 
 
 }
