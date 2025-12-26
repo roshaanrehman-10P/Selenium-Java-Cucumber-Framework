@@ -64,7 +64,7 @@ post {
           <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
             <div>
               <div style="font-size:16px; font-weight:700;">Daily Automation Report</div>
-              <div style="color:#666;">${jobName} • Build #${buildNumber}</div>
+              <div style="color:#666;">${jobName} - Build #${buildNumber}</div>
             </div>
             <div style="padding:8px 12px; border-radius:999px; background:${color}; color:#fff; font-weight:700;">
               ${badge}
@@ -88,7 +88,7 @@ post {
           </div>
 
           <div style="color:#666; font-size:12px;">
-            Sent by Jenkins • ${new Date().toString()}
+            Sent by Jenkins - ${new Date().toString()}
           </div>
         </div>
       </div>
