@@ -17,7 +17,7 @@ public class LoginStepDefinitions {
     }
 
     @When("I click on the login button")
-    public void i_click_on_the_login_button() {
+    public void i_click_on_the_login_button() throws InterruptedException {
         loginPage.clickLoginButton();
     }
 

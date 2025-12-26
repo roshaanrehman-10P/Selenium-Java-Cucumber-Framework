@@ -17,8 +17,8 @@ Feature: Login Scenarios
     And I click on the login button
     Then I should be logged in successfully
     When I am on inventory page
-    And I click side menu
-    And I click logout button
+    And I click side menu on inventory page
+    And I click logout button on inventory page
     Then I should be logged out successfully
 
     Examples:

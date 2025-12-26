@@ -1,14 +1,13 @@
 package Hooks;
 
-import config.ConfigReader;
 import io.cucumber.java.After;
 import io.cucumber.java.AfterAll;
 import io.cucumber.java.BeforeAll;
 import io.cucumber.java.Scenario;
 import io.qameta.allure.Allure;
+import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import utility.BrowserManager;
-import org.openqa.selenium.OutputType;
 
 import java.io.ByteArrayInputStream;
 

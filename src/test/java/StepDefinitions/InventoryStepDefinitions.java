@@ -34,7 +34,6 @@ public class InventoryStepDefinitions {
 
     @Then("Product is successfully added to the cart")
     public void productIsSuccessfullyAddedToTheCart() {
-
         int numberOfOrders = Integer.parseInt(inventoryPage.checkCartOrders());
         Assert.assertTrue(numberOfOrders > 0);
     }
@@ -52,5 +51,10 @@ public class InventoryStepDefinitions {
     @Then("I should be logged out successfully")
     public void iShouldBeLoggedOutSuccessfully() {
         inventoryPage.checkLoginButton();
+    }
+
+    @When("I click product name {string}")
+    public void iClickProductName(String productName) {
+        inventoryPage.clickProductName(productName);
     }
 }
