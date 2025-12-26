@@ -21,15 +21,18 @@ pipeline {
     bat 'mvn -B -U clean test'
   }
 }
-    stage('Allure Report') {
+    
+stage('Allure Report') {
   steps {
     allure([
-      includeProperties: false,
       jdk: '',
+      commandline: 'Allure',
+      includeProperties: false,
       results: [[path: 'allure-results']]
     ])
   }
 }
+
 
 
     stage('Publish JUnit') {
