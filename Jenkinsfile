@@ -55,7 +55,7 @@ post {
       def buildNumber = env.BUILD_NUMBER
       def allureUrl = "${buildUrl}allure/"
 
-      def badge = (result == 'SUCCESS') ? '&#9989 PASSED' : (result == 'FAILURE') ? '&#10060 FAILED' : "&#9888 ${result}"
+      def badge = (result == 'SUCCESS') ? '&#9989; PASSED' : (result == 'FAILURE') ? '&#10060; FAILED' : "&#9888 ${result}"
       def color = (result == 'SUCCESS') ? '#1a7f37' : (result == 'FAILURE') ? '#d1242f' : '#9a6700'
 
       def html = """
