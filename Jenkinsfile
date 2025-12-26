@@ -33,8 +33,6 @@ stage('Allure Report') {
   }
 }
 
-
-
     stage('Publish JUnit') {
       steps {
         junit allowEmptyResults: true, testResults: '**/surefire-reports/*.xml'
@@ -57,7 +55,7 @@ post {
       def buildNumber = env.BUILD_NUMBER
       def allureUrl = "${buildUrl}allure/"
 
-      def badge = (result == 'SUCCESS') ? '✅ PASSED' : (result == 'FAILURE') ? '❌ FAILED' : "⚠️ ${result}"
+      def badge = (result == 'SUCCESS') ? '&#9989 PASSED' : (result == 'FAILURE') ? '&#10060 FAILED' : "&#9888 ${result}"
       def color = (result == 'SUCCESS') ? '#1a7f37' : (result == 'FAILURE') ? '#d1242f' : '#9a6700'
 
       def html = """
@@ -97,12 +95,12 @@ post {
       """
 
       emailext(
-        to: 'roshaan.rehman@gmail.com',
-        subject: "[${result}] ${jobName} #${buildNumber} - Allure Report",
-        body: html,
-        mimeType: 'text/html',
-        attachLog: true
-      )
+  to: 'roshaan.rehman@gmail.com',
+  subject: "[${result}] ${env.JOB_NAME} #${env.BUILD_NUMBER} - Allure Report",
+  body: html,
+  mimeType: 'text/html; charset=UTF-8',
+  attachLog: true
+)
     }
   }
 }
