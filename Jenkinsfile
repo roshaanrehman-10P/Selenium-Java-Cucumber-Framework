@@ -17,11 +17,10 @@ pipeline {
     }
 
     stage('Build & Test') {
-      steps {
-        // Windows Jenkins? replace 'sh' with 'bat'
-        sh 'mvn -B -U clean test'
-      }
-    }
+  steps {
+    bat 'mvn -B -U clean test'
+  }
+}
 
     stage('Publish JUnit') {
       steps {
