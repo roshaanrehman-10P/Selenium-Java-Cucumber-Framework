@@ -37,17 +37,11 @@ pipeline {
 
   post {
   always {
-    emailext(
+    mail(
       to: 'roshaan.rehman@gmail.com',
-      subject: "[${currentBuild.currentResult}] ${env.JOB_NAME} #${env.BUILD_NUMBER}",
-      body: """
-        <p><b>Status:</b> ${currentBuild.currentResult}</p>
-        <p><b>Job:</b> ${env.JOB_NAME}</p>
-        <p><b>Build:</b> <a href="${env.BUILD_URL}">${env.BUILD_URL}</a></p>
-      """,
-      mimeType: 'text/html'
+      subject: "Jenkins test mail",
+      body: "Pipeline executed. Build URL: ${env.BUILD_URL}"
     )
   }
 }
-
 }
