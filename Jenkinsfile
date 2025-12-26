@@ -38,7 +38,7 @@ pipeline {
   post {
     always {
       emailext(
-        to: 'roshaan.rehman@10pearls.com',
+        to: 'roshaan.rehman@gmail.com',
         subject: "[${currentBuild.currentResult}] Automation - ${env.JOB_NAME} #${env.BUILD_NUMBER}",
         body: """<p>Status: <b>${currentBuild.currentResult}</b></p>
                  <p>Build: <a href="${env.BUILD_URL}">${env.BUILD_URL}</a></p>""",
