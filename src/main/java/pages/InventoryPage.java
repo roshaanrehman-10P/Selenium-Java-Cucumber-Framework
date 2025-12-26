@@ -60,6 +60,10 @@ public class InventoryPage {
         }
     }
 
+    public void clickProductName(String productName) {
+        driver.findElement(By.xpath("//div[contains(text(),'" + productName + "')]")).click();
+    }
+
     public boolean checkLoginButton() {
         return driver.findElement(loginButtonLocator).isDisplayed();
     }
