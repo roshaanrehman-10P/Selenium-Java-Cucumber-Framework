@@ -12,13 +12,11 @@ pipeline {
     stage('Checkout') {
       steps { checkout scm }
     }
-
     stage('Build & Test') {
       steps {
         bat 'mvn -B -U clean test'
       }
     }
-
     stage('Allure Report') {
       steps {
         catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
@@ -32,24 +30,32 @@ pipeline {
       }
     }
   }
-
   post {
     always {
-      // Publish JUnit XML — always runs, even if Allure failed
       junit allowEmptyResults: true, testResults: '**/surefire-reports/*.xml'
-
-      // Archive the surefire XML so n8n can fetch it
       archiveArtifacts(
         artifacts: '**/surefire-reports/*.xml',
         allowEmptyArchive: true
       )
-
       script {
         def result = currentBuild.currentResult
         def buildUrl = env.BUILD_URL
         def jobName = env.JOB_NAME
         def buildNumber = env.BUILD_NUMBER
         def allureUrl = "${buildUrl}allure/"
+
+        // ── Notify n8n Regression Agent ──────────────────────────────
+        try {
+          bat """
+            curl -s -X POST "http://localhost:5678/webhook/jenkins-regression" ^
+                 -H "Content-Type: application/json" ^
+                 -d "{\\"jobName\\": \\"${jobName}\\", \\"buildNumber\\": ${buildNumber}, \\"buildUrl\\": \\"${buildUrl}\\", \\"buildResult\\": \\"${result}\\"}"
+          """
+        } catch (err) {
+          echo "n8n webhook call failed (non-blocking): ${err.message}"
+        }
+        // ─────────────────────────────────────────────────────────────
+
         def badge = (result == 'SUCCESS')   ? '&#9989; PASSED'
                   : (result == 'FAILURE')   ? '&#10060; FAILED'
                   : (result == 'UNSTABLE')  ? '&#9888;&#65039; UNSTABLE'
@@ -58,7 +64,6 @@ pipeline {
                   : (result == 'FAILURE')   ? '#d1242f'
                   : (result == 'UNSTABLE')  ? '#9a6700'
                   : '#9a6700'
-
         def html = """
         <div style="font-family:Segoe UI, Arial, sans-serif; font-size:14px; color:#111;">
           <div style="max-width:720px; margin:0 auto; padding:16px; border-radius:12px; border:1px solid #e6e6e6;">
@@ -90,7 +95,6 @@ pipeline {
           </div>
         </div>
         """
-
         emailext(
           to: 'roshaan.rehman@gmail.com',
           subject: "[${result}] ${env.JOB_NAME} #${env.BUILD_NUMBER} - Automation Report",
