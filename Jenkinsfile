@@ -24,7 +24,7 @@ pipeline {
         catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
           allure([
             jdk: '',
-            commandline: 'Allure',
+            commandline: 'allure',
             includeProperties: false,
             results: [[path: 'allure-results']]
           ])
