@@ -46,10 +46,9 @@ pipeline {
 
         // ── Notify n8n Regression Agent ──────────────────────────────
         try {
-          bat """
-            curl -s -X POST "http://localhost:5678/webhook/jenkins-regression" ^
-                 -H "Content-Type: application/json" ^
-                 -d "{\\"jobName\\": \\"${jobName}\\", \\"buildNumber\\": ${buildNumber}, \\"buildUrl\\": \\"${buildUrl}\\", \\"buildResult\\": \\"${result}\\"}"
+          powershell """
+            \$payload = '{"jobName":"${jobName}","buildNumber":${buildNumber},"buildUrl":"${buildUrl}","buildResult":"${result}"}'
+            Invoke-RestMethod -Uri 'http://localhost:5678/webhook/jenkins-regression' -Method Post -ContentType 'application/json' -Body \$payload
           """
         } catch (err) {
           echo "n8n webhook call failed (non-blocking): ${err.message}"
