@@ -11,7 +11,7 @@ public class ProductsPage {
     //Locators
     private By productProductName = By.className("inventory_details_name");
     private By productProductPrice = By.className("inventory_details_price");
-    private By backToProductButton = By.id("back-to-products");
+    private By backToProductButton = By.id("back-t-products");
 
     public ProductsPage(WebDriver webDriver) {
         driver = webDriver;
