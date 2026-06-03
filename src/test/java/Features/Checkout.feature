@@ -27,7 +27,7 @@ Feature: Checkout Scenarios
     Then Product is successfully added to the cart
     When I click side menu on inventory page
     And I click logout button on inventory page
-    Then I should be logged out successfully
+    Then I should be logged ot successfully
 
   Scenario: Checkout Product
     Given I am on checkout page
