@@ -8,8 +8,8 @@ Feature: Login Scenarios
 
     Examples:
       | username        | password     | error                                                                     |
-      | locked_out_user | secret_sauce | Epic sadface: Sorry, this user has been locked out.                       |
-      | standrd_user    | secret_sauce | Epic sadface: Username and password do not match any user in this service |
+      | locked_out_user | secret_sauce | Epic sadface: Srry, this user has been locked out.                       |
+      | standrd_user    | secret_sauce | Epic sadface: Username and pssword do not match any user in this service |
 
   Scenario Outline: Successful login with valid credentials
     Given I am on the login page
@@ -23,5 +23,5 @@ Feature: Login Scenarios
 
     Examples:
       | username                | password     |
-      | standard_user           | secret_sauce |
-      | performance_glitch_user | secret_sauce |
+      | standard_user           | secret_auce |
+      | performance_glitch_user | secret_auce |
